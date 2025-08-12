@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="https://i.imgur.com/kYHa7me.png" />
+<title>POLÍCIA CSN - Login</title>
+<link href="https://kit-pro.fontawesome.com/releases/v6.2.1/css/pro.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+<style>
+  html, body {
+    height: 100%;
+    margin: 0; padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(45deg, #181818 15%, #293234 50%, #181818 75%);
+    background-size: 200% 200%;
+    background-attachment: fixed;
+    animation: gradientAnimation 15s ease infinite;
+    overflow-y: auto;
+  }
+
+  @keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* para centralizar verticalmente */
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+  body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    right: -400px;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://i.imgur.com/7iEi7DX.png');
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: contain;
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .main-login {
+    display: flex;
+    width: 90vw;
+    max-width: 900px;
+    min-height: 600px;
+    background: rgba(255 255 255 / 0.07);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .left-login {
+    flex: 1;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    color: white;
+    text-align: center;
+    user-select: none;
+  }
+
+  .left-login-image {
+    width: 14vw;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.6));
+  }
+
+  .left-login > h1 {
+    font-weight: 800;
+    font-size: 4.5vw;
+    margin-bottom: 0.3rem;
+    letter-spacing: 6px;
+    text-shadow: 0 0 12px #000a;
+  }
+
+  .left-login > p {
+    font-weight: 400;
+    font-size: 1.6vw;
+    color: #ccc;
+    text-shadow: 0 0 6px #0009;
+  }
+
+  .right-login {
+    flex: 1;
+    background: rgba(255 255 255 / 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .card-login {
+    background: #bbd8e04a;
+    width: 100%;
+    max-width: 380px;
+    padding: 3rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    color: #222;
+    user-select: text;
+  }
+
+  .textfield {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .textfield:focus-within {
+    border-color: #293234;
+    box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+  }
+
+  .textfield label {
+    color: #293234;
+    font-size: 1.3rem;
+    width: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .textfield input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 1.1rem;
+    padding: 0.3rem 0;
+    background: transparent;
+    color: #222;
+  }
+
+  .textfield input::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+
+  .textfield.suporte {
+    justify-content: space-between;
+    border: none;
+    padding: 0;
+    margin-top: -10px;
+  }
+
+  .textfield.suporte a {
+    color: #293234;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .textfield.suporte a:hover {
+    text-decoration: underline;
+    color: #21282a;
+  }
+
+  .btn-login {
+    background: linear-gradient(90deg, #293234, #1e2425);
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 0;
+    cursor: pointer;
+    box-shadow: 0 8px 18px #293234;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 1.2px;
+  }
+
+  .btn-login:hover {
+    background: linear-gradient(90deg, #0b0d0e, #293234);
+    box-shadow: 0 12px 25px #293234;
+  }
+
+  .login__avatar {
+    width: 130px;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 4px solid #374345;
+    background: 
+      url('http://www.habbo.com.br/habbo-imaging/avatarimage?&user=Wexkar&action=std&direction=3&head_direction=3&img_format=png&gesture=sml&headonly=0&size=l') no-repeat center,
+      url('https://i.imgur.com/7iEi7DX.png') no-repeat center;
+    background-size: cover, 150%;
+    background-position: center, center;
+    animation: scale-in-center 150ms cubic-bezier(0, 0, 0.25, 1) forwards;
+    margin: 0 auto 2rem auto;
+    box-shadow: 0 0 15px #293234;
+    transition: background-image 0.3s ease-in-out;
+  }
+
+  @keyframes scale-in-center {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* ALERTAS */
+  .alert {
+    padding: 20px 30px;
+    border-radius: 8px;
+    position: fixed !important;
+    top: 20px;
+    right: 20px;
+    max-width: 400px;
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    color: #31708f;
+    background-color: #d9edf7;
+    border: 1px solid #b4dff6;
+    text-align: center;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 9999;
+    animation: fadeInDown 0.4s ease forwards;
+  }
+
+  .alert.alert-danger {
+    background-color: #ffddd3;
+    border-color: #d18a75;
+    color: #902605;
+  }
+
+  .alert .alert-icon {
+    font-size: 1.5rem;
+  }
+
+  .alert .alert-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #888;
+    transition: color 0.3s ease;
+  }
+  .alert .alert-close:hover {
+    color: #444;
+  }
+
+  @keyframes fadeInDown {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsividade */
+  @media (max-width: 900px) {
+    .main-login {
+      flex-direction: column;
+      width: 95vw;
+      min-height: auto;
+    }
+    .left-login, .right-login {
+      width: 100%;
+      padding: 2rem 1rem;
+    }
+    .left-login > h1 {
+      font-size: 9vw;
+    }
+    .left-login > p {
+      font-size: 4vw;
+    }
+    .left-login-image {
+      width: 40vw;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));
+    }
+    .card-login {
+      max-width: none;
+      padding: 2rem 1.5rem;
+    }
+    .textfield.suporte {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+.creditos {
+  width: 90vw;         /* mesma largura relativa da main-login */
+  max-width: 900px;    /* igual max-width da main-login */
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 1px solid #004688;
+  font-size: 14px;
+  color: #ffffffc8;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+
+
+.creditos p strong {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.creditos i {
+  margin-right: 8px;
+}
+
+.creditos .line-break {
+  display: block;
+  margin-top: -10px;
+}
+
+.creditos.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+<body><div class="main-login">
+  <div class="left-login">
+    <img src="https://i.imgur.com/kYHa7me.png" alt="Logo CSN" class="left-login-image" />
+    <h1>CSN</h1>
+    <p>Corporação de Segurança Nacional</p>
+  </div>
+  <div class="right-login" id="meuElemento">
+    <form class="card-login" action="/login" method="POST" id="loginForm">
+      <div class="login__avatar"></div>
+      <div class="textfield">
+        <label for="usuario"><i class="fa-solid fa-user"></i></label>
+        <input type="text" id="usuario" name="usuario" placeholder="Usuário" autocomplete="off" required />
+      </div>
+      <div class="textfield">
+        <label for="senha"><i class="fa-solid fa-key"></i></label>
+        <input type="password" id="senha" name="senha" placeholder="Senha" autocomplete="off" required />
+      </div>
+      <div class="textfield suporte">
+        <a href="/register"><i class="fa-solid fa-user-plus"></i> Criar conta</a>
+        <a href="/profile?mode=sendpassword"><i class="fa-solid fa-key"></i> Esqueceu a senha?</a>
+      </div>
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+  </div>
+</div>
+
+  <!-- Créditos -->
+  <div class="creditos">
+    <p>
+      <i class="fas fa-code"></i> Desenvolvido por:
+      <strong>i,t</strong>
+    </p>
+  </div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script>
+  $(function () {
+    const $form = $('#loginForm');
+    const $button = $form.find('button[type="submit"]');
+
+    $form.on('submit', function (e) {
+      e.preventDefault();
+
+      if ($button.hasClass('btn-progress')) {
+        return false; // previne múltiplos cliques
+      }
+
+      // Coloca botão em estado loading
+      $button.html('<i class="fa fa-circle-o-notch fa-spin"></i> Carregando...').addClass('btn-progress');
+      $('input').prop('disabled', true);
+      $('html').addClass('is-locked');
+
+      $.post('/login', {
+        username: $('#usuario').val(),
+        password: $('#senha').val(),
+        autologin: 'on',
+        login: ''
+      })
+      .done(function (response) {
+        if (response.includes('Introduziu um nome de usuário desativado ou inexistente, ou uma senha incorreta')) {
+          showAlert('Usuário ou senha incorretos! Tente novamente.', 'danger');
+          resetButton();
+          return;
+        }
+        // Login sucesso, redireciona
+        window.location.pathname = '/forum';
+      })
+      .fail(function () {
+        showAlert('Erro geral na conexão. Tente novamente.', 'danger');
+        resetButton();
+      });
+    });
+
+    function showAlert(message, type = 'info') {
+      $('.alert').remove(); 
+
+      const alertClass = type === 'danger' ? 'alert-danger' : 'alert-info';
+      const iconClass = type === 'danger' ? 'fa-exclamation-triangle' : 'fa-info';
+
+      $('body').prepend(`
+        <div class="alert ${alertClass}">
+          <i class="alert-icon fa ${iconClass}"></i>
+          <span class="alert-text">${message}</span>
+          <span class="alert-close fa fa-times"></span>
+        </div>
+      `);
+    }
+
+    function resetButton() {
+      $button.removeClass('btn-progress btn-danger').addClass('btn-primary').html('Login');
+      $('input').prop('disabled', false);
+      $('html').removeClass('is-locked');
+    }
+
+    
+    $('body').on('click', '.alert-close', function () {
+      $(this).parents('.alert').remove();
+    });
+
+  });
+
+  const senhaInput = document.getElementById('senha');
+  const avatar = document.querySelector('.login__avatar');
+
+  const fundoImg = "url('https://i.imgur.com/7iEi7DX.png')";
+  const avatarNormal = "url('http://www.habbo.com.br/habbo-imaging/avatarimage?&user=Wexkar&action=std&direction=3&head_direction=3&img_format=png&gesture=sml&headonly=0&size=l')";
+  const avatarFocus = "url('http://www.habbo.com.br/habbo-imaging/avatarimage?&user=Wexkar&action=std&direction=2&head_direction=3&img_format=png&gesture=srp&headonly=0&size=l')";
+
+  senhaInput.addEventListener('focus', () => {
+    avatar.style.background = `${avatarFocus} no-repeat center, ${fundoImg} no-repeat center`;
+    avatar.style.backgroundSize = 'cover, 150%';
+    avatar.style.backgroundPosition = 'center, center';
+  });
+
+  senhaInput.addEventListener('blur', () => {
+    avatar.style.background = `${avatarNormal} no-repeat center, ${fundoImg} no-repeat center`;
+    avatar.style.backgroundSize = 'cover, 150%';
+    avatar.style.backgroundPosition = 'center, center';
+  });
+
+     window.addEventListener("load", () => {
+    document.querySelector(".creditos").classList.add("show");
+  });
+</script>
+</body>
+</html>
